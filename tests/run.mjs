@@ -32,7 +32,7 @@ const equal = (a, b, msg) => assert(a === b, `${msg} — expected ${b}, got ${a}
 /* ----------------------------------------------------------------- fixture */
 const walk = (dir, acc = []) => {
   for (const entry of readdirSync(dir)) {
-    if (entry.startsWith('.') || entry === 'node_modules') continue;
+    if (entry.startsWith('.') || entry === 'node_modules' || (dir === ROOT && entry === 'dist')) continue;
     const full = join(dir, entry);
     statSync(full).isDirectory() ? walk(full, acc) : acc.push(full);
   }

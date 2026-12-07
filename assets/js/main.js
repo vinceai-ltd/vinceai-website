@@ -196,7 +196,7 @@
           }
           // Redirect to thank-you page
           var redirect = form.querySelector('[name="redirect"]');
-          window.location.href = redirect ? redirect.value : 'thank-you.html';
+          window.location.href = redirect ? new URL(redirect.value).pathname : '/thank-you.html';
         } else {
           throw new Error(data.message || 'Submission failed');
         }

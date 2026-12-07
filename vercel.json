@@ -1,0 +1,78 @@
+{
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "node tests/run.mjs && mkdir -p dist && cp -R *.html assets services robots.txt sitemap.xml site.webmanifest dist/",
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/services/web-presence.html",
+      "destination": "/services/systems-integration.html",
+      "permanent": true
+    },
+    {
+      "source": "/services/web-presence",
+      "destination": "/services/systems-integration.html",
+      "permanent": true
+    },
+    {
+      "source": "/services/licensing.html",
+      "destination": "/services/ai-automation.html",
+      "permanent": true
+    },
+    {
+      "source": "/services/licensing",
+      "destination": "/services/ai-automation.html",
+      "permanent": true
+    },
+    {
+      "source": "/services/training.html",
+      "destination": "/services/ai-automation.html",
+      "permanent": true
+    },
+    {
+      "source": "/services/training",
+      "destination": "/services/ai-automation.html",
+      "permanent": true
+    },
+    {
+      "source": "/services/cloud-microsoft365.html",
+      "destination": "/services/systems-integration.html",
+      "permanent": true
+    },
+    {
+      "source": "/services/cloud-microsoft365",
+      "destination": "/services/systems-integration.html",
+      "permanent": true
+    },
+    {
+      "source": "/services/it-consultancy.html",
+      "destination": "/services/systems-integration.html",
+      "permanent": true
+    },
+    {
+      "source": "/services/it-consultancy",
+      "destination": "/services/systems-integration.html",
+      "permanent": true
+    },
+    {
+      "source": "/services/software-development.html",
+      "destination": "/services/ai-automation.html",
+      "permanent": true
+    },
+    {
+      "source": "/services/software-development",
+      "destination": "/services/ai-automation.html",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/:page(about|careers|contact|cookie-policy|industries|insights|privacy-policy|services|sitemap|terms-of-service|thank-you)",
+      "destination": "/:page.html"
+    },
+    {
+      "source": "/services/:page(ai-automation|data-analytics|retainers|systems-integration)",
+      "destination": "/services/:page.html"
+    }
+  ]
+}
