@@ -200,6 +200,24 @@ describe('Privacy and consent', () => {
     assert(/href="privacy-policy\.html"/.test(consent),
       'privacy policy link inside the consent block is missing or dead');
   });
+
+  it('the consent checkbox has an adjacent error container and checkbox validation', () => {
+    const contact = pages.find((p) => p.path === 'contact.html').src;
+    assert(/<div class="field">\s*<div class="consent">[\s\S]*?<\/div>\s*<p class="field__error"/.test(contact),
+      'consent checkbox error container is missing from the same .field wrapper');
+    assert(/field\.type === 'checkbox'/.test(js),
+      'main.js must explicitly validate required checkboxes via .checked');
+  });
+
+  it('CSP allows Web3Forms submissions without inline styles', () => {
+    const htaccess = readFileSync(join(ROOT, '.htaccess'), 'utf8');
+    assert(/connect-src[^"]*https:\/\/api\.web3forms\.com/.test(htaccess),
+      '.htaccess connect-src must permit https://api.web3forms.com');
+    assert(/form-action[^"]*https:\/\/api\.web3forms\.com/.test(htaccess),
+      '.htaccess form-action must permit https://api.web3forms.com');
+    for (const { path, src } of pages)
+      assert(!/\sstyle="/.test(src), `${path} has inline style="..." blocked by style-src 'self'`);
+  });
 });
 
 describe('Content integrity', () => {
@@ -216,6 +234,17 @@ describe('Content integrity', () => {
       assert(!/\{\{|\}\}/.test(src), `${path} has an unrendered template marker`);
       assert(!/Your Name|Full Name, Company|example\.com/.test(src),
         `${path} has placeholder copy`);
+    }
+  });
+
+  it('service pages cover all four capabilities and do not self-link in related services', () => {
+    const svcIndex = pages.find((p) => p.path === 'services.html').src;
+    for (const slug of ['ai-automation.html', 'systems-integration.html', 'data-analytics.html', 'retainers.html']) {
+      assert(svcIndex.includes(`services/${slug}`), `services.html missing ${slug}`);
+      const detail = pages.find((p) => p.path === `services/${slug}`).src;
+      const related = detail.match(/Related services[\s\S]*?<\/section>/);
+      assert(related, `services/${slug} missing Related services section`);
+      assert(!related[0].includes(slug), `services/${slug} links to itself in Related services`);
     }
   });
 
@@ -332,6 +361,10 @@ describe('Config files', () => {
     assert(/Sitemap:\s*https:\/\/vinceai\.co\.uk\/sitemap\.xml/.test(robots),
       'robots.txt sitemap line is missing or wrong');
   });
+
+  it('llms.txt exists for AI-agent readiness', () => {
+    assert(fileSet.has('llms.txt'), 'llms.txt missing at repository root');
+  });
 });
 
 describe('Prose quality', () => {
@@ -342,9 +375,9 @@ describe('Prose quality', () => {
     .replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, ' ')
     .replace(/<!--[\s\S]*?-->/g, ' ')
     .replace(/<[^>]+>/g, ' ')
-    .replace(/&mdash;/g, '—').replace(/&rsquo;/g, '’')
-    .replace(/&ldquo;|&rdquo;/g, '“').replace(/&amp;/g, '&')
-    .replace(/&[a-z]+;/g, ' ')
+    .replace(/&mdash;|&#8212;/g, '—').replace(/&ndash;|&#8211;/g, '–').replace(/&rsquo;/g, '’')
+    .replace(/&ldquo;|&rdquo;/g, '“').replace(/&amp;/g, '&').replace(/&rarr;/g, '→')
+    .replace(/&[a-z0-9#]+;/gi, ' ')
     .replace(/\s+/g, ' ');
 
   const VOCAB = ['delve','delves','underscore','underscores','tapestry','testament',
@@ -382,9 +415,13 @@ describe('Prose quality', () => {
       }
     });
 
-    it(`${path} — no spaced em dashes`, () => {
-      const n = (text.match(/ — /g) || []).length;
-      assert(n === 0, `${n} spaced em dash(es); use a comma, colon, or full stop`);
+    it(`${path} — no spaced em or en dashes`, () => {
+      const n = (text.match(/ [—–] /g) || []).length;
+      assert(n === 0, `${n} spaced dash(es); use a comma, colon, or full stop`);
+    });
+
+    it(`${path} — no stray comment tokens`, () => {
+      assert(!/-->|<!--/.test(text), 'stray HTML comment token in visible text');
     });
 
     it(`${path} — typography is consistent`, () => {

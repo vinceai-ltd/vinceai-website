@@ -1,0 +1,35 @@
+# Vince AI Ltd
+
+> Practical AI automation, systems integration, and live business intelligence for UK businesses. Fixed-scope delivery by senior engineers, end to end.
+
+- Legal Name: Vince AI Ltd (Registered in England and Wales, Company No. 17307271)
+- Founded: June 2026
+- Location: 128 City Road, London, EC1V 2NX, United Kingdom
+- Website: https://vinceai.co.uk/
+- Email: hello@vinceai.co.uk
+- Telephone: +44 7366 859926, +44 7778 099414
+
+## Core Services
+
+- [AI & Workflow Automation](https://vinceai.co.uk/services/ai-automation.html): Production chatbots, document extraction, RAG pipelines, and human-in-the-loop workflows with evaluation harnesses and cost ceilings.
+- [Systems & ERP/CRM Integration](https://vinceai.co.uk/services/systems-integration.html): Deterministic connectors across HubSpot, Zoho, Odoo, SAP, and Microsoft 365 without manual re-keying.
+- [Live Business Intelligence & Power BI](https://vinceai.co.uk/services/data-analytics.html): SQL pipelines, metric modelling, and live executive dashboards.
+- [Ongoing Retainers & Governance](https://vinceai.co.uk/services/retainers.html): Continuous connector monitoring, prompt regression testing, quarterly UK GDPR reviews, and fractional technical leadership.
+
+## Standard Packages
+
+- AI Readiness Audit: From £3,500 (5 days, fixed scope and roadmap)
+- Automation Sprint: From £9,000 (2 weeks, one production workflow)
+- Microsoft 365 Review: From £2,500 (3 days, security, defaults, and licences)
+- Automation Continuity Retainer: £1,250 / month
+- Fractional Head of AI & Operations Retainer: £2,750 / month
+
+## Company & Legal
+
+- [About & Delivery Team](https://vinceai.co.uk/about.html)
+- [Industries](https://vinceai.co.uk/industries.html)
+- [Field Notes & Decision Frameworks](https://vinceai.co.uk/insights.html)
+- [Contact](https://vinceai.co.uk/contact.html)
+- [Privacy Policy](https://vinceai.co.uk/privacy-policy.html)
+- [Terms of Service](https://vinceai.co.uk/terms-of-service.html)
+- [Cookie Policy](https://vinceai.co.uk/cookie-policy.html)

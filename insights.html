@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What We Think | Vince AI Ltd</title>
-<meta name="description" content="Practical guides from Vince AI Ltd on AI adoption, workflow automation, Microsoft 365, UK AI regulation, and data protection for growing businesses.">
+<meta name="description" content="Decision frameworks from Vince AI Ltd on deterministic automation vs AI, workflow ROI, Microsoft 365 defaults, UK AI regulation, and data governance.">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://vinceai.co.uk/insights.html">
 
@@ -18,16 +18,16 @@
 <meta property="og:locale" content="en_GB">
 <meta property="og:site_name" content="Vince AI Ltd">
 <meta property="og:title" content="What We Think | Vince AI Ltd">
-<meta property="og:description" content="Practical guides from Vince AI Ltd on AI adoption, workflow automation, Microsoft 365, UK AI regulation, and data protection for growing businesses.">
+<meta property="og:description" content="Decision frameworks from Vince AI Ltd on deterministic automation vs AI, workflow ROI, Microsoft 365 defaults, UK AI regulation, and data governance.">
 <meta property="og:url" content="https://vinceai.co.uk/insights.html">
 <meta property="og:image" content="https://vinceai.co.uk/assets/img/logo-primary.png">
 <meta property="og:image:alt" content="Vince AI Ltd logo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="What We Think | Vince AI Ltd">
-<meta name="twitter:description" content="Practical guides from Vince AI Ltd on AI adoption, workflow automation, Microsoft 365, UK AI regulation, and data protection for growing businesses.">
+<meta name="twitter:description" content="Decision frameworks from Vince AI Ltd on deterministic automation vs AI, workflow ROI, Microsoft 365 defaults, UK AI regulation, and data governance.">
 <meta name="twitter:image" content="https://vinceai.co.uk/assets/img/logo-primary.png">
 
-<link rel="preload" as="image" href="assets/img/logo-primary.png">
+<link rel="preload" as="image" href="assets/img/logo-primary.png" imagesrcset="assets/img/logo-primary.png 1x, assets/img/logo-primary@2x.png 2x">
 <link rel="stylesheet" href="assets/css/style.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -54,9 +54,9 @@
         </div>
       </div>
       <a class="nav__link" href="industries.html">Industries</a>
-      <a class="nav__link" href="insights.html">What We Think</a>
+      <a class="nav__link" href="insights.html" aria-current="page">What We Think</a>
       <a class="nav__link" href="about.html">Who We Are</a>
-      <a class="btn btn--primary btn--sm" href="contact.html">Book scoping call</a>
+      <a class="btn btn--primary btn--sm" href="contact.html">Get in touch</a>
     </nav>
 
     <button class="nav-toggle" type="button" aria-expanded="false"
@@ -68,9 +68,9 @@
   <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
     <a href="services.html">What We Do</a>
     <a href="industries.html">Industries</a>
-    <a href="insights.html">What We Think</a>
+    <a href="insights.html" aria-current="page">What We Think</a>
     <a href="about.html">Who We Are</a>
-    <a href="contact.html">Book scoping call</a>
+    <a href="contact.html">Get in touch</a>
   </nav>
 </header>
 
@@ -78,33 +78,61 @@
 <nav class="breadcrumb container" aria-label="Breadcrumb">
   <ol>
     <li><a href="index.html">Home</a></li>
-    
     <li><span aria-current="page">What We Think</span></li>
   </ol>
 </nav>
 <section class="hero hero--compact">
   <img class="hero__mark" src="assets/img/logo-icon.png" alt="" aria-hidden="true" loading="lazy" width="512" height="512">
   <div class="container"><div class="hero__inner">
-    <span class="eyebrow" style="color:var(--silver)">What We Think</span>
-    <h1>Practical guides, not hype.</h1>
-    <p class="lead">We are building a library of practical guides on AI adoption, automation, and technology decisions for growing businesses. Nothing here will tell you AI can do everything, because it cannot. This is where we write about what does work.</p>
+    <span class="eyebrow">What We Think</span>
+    <h1>Field notes, not hype.</h1>
+    <p class="lead">The operating rules we use on client engagements. Nothing here claims AI solves every problem, because deterministic software beats probabilistic models on most business workflows.</p>
     <div class="btn-row"><a class="btn btn--light" href="contact.html">Get in touch</a></div>
   </div></div>
 </section>
 
 <section class="section">
   <div class="container">
-    <div class="section-head reveal"><span class="eyebrow">Coming up</span><h2>Topics we will be covering</h2></div>
-    <div class="grid grid--3"><article class="card reveal"><h3>AI adoption for small businesses</h3><p>Where AI genuinely saves time, and where it adds risk. A practical place to start.</p></article><article class="card reveal"><h3>Workflow automation ROI</h3><p>How to work out whether a process is actually worth automating before you spend money on it.</p></article><article class="card reveal"><h3>Microsoft 365 setup done right</h3><p>Common mistakes we see in tenant setup, permissions, and identity configuration.</p></article><article class="card reveal"><h3>UK AI regulation for small business</h3><p>What current UK regulation actually requires of a small company using AI.</p></article><article class="card reveal"><h3>Choosing between build and buy</h3><p>A framework for deciding when custom software is worth it versus an off-the-shelf tool.</p></article><article class="card reveal"><h3>Data protection basics for founders</h3><p>The UK GDPR obligations that actually apply to a small, early-stage business.</p></article></div>
+    <div class="section-head reveal"><span class="eyebrow">Decision frameworks</span><h2>Six rules we apply before writing code</h2></div>
+    <div class="grid grid--3">
+      <article class="card reveal">
+        <span class="eyebrow">01 &middot; Architecture</span>
+        <h3>Deterministic APIs before AI</h3>
+        <p>If a rule can be expressed in SQL or a webhook mapping, do not pay a language model to guess it. Reserve AI for unstructured PDFs, emails, and classification.</p>
+      </article>
+      <article class="card reveal">
+        <span class="eyebrow">02 &middot; Economics</span>
+        <h3>The 10-hour weekly floor</h3>
+        <p>Before automating any task, measure weekly hours lost, error cost, and maintenance load. Processes under ten staff-hours a week rarely justify custom orchestration.</p>
+      </article>
+      <article class="card reveal">
+        <span class="eyebrow">03 &middot; Security</span>
+        <h3>Microsoft 365 defaults</h3>
+        <p>Most SME tenants run with broad SharePoint sharing, unreviewed guest links, and stale MFA exceptions. Fix identity boundaries before connecting any copilot or agent.</p>
+      </article>
+      <article class="card reveal">
+        <span class="eyebrow">04 &middot; Compliance</span>
+        <h3>UK AI &amp; ICO reality</h3>
+        <p>Under UK GDPR, automated decisions with legal or financial impact require documented lawful bases, zero model training on client payloads, and human override paths.</p>
+      </article>
+      <article class="card reveal">
+        <span class="eyebrow">05 &middot; Delivery</span>
+        <h3>Build vs. buy discipline</h3>
+        <p>Buy commodity software for accounting, HR, and CRM. Build custom code only where two off-the-shelf systems fail to connect or where your workflow is the moat.</p>
+      </article>
+      <article class="card reveal">
+        <span class="eyebrow">06 &middot; Reliability</span>
+        <h3>Evals from day one</h3>
+        <p>Every production AI workflow needs a golden test set of real edge cases, strict token cost ceilings, and fallback routing when confidence drops below threshold.</p>
+      </article>
+    </div>
   </div>
 </section>
 
 <section class="section section--alt">
   <div class="container narrow">
-    <div class="section-head reveal"><h2>Why we are doing this differently</h2></div>
-    <p class="reveal">Most &ldquo;AI insights&rdquo; content is written to sell AI, not to help you make a
-    good decision. We would rather earn trust slowly by being useful, including telling you when a
-    project is not worth doing, or when a simpler tool beats a custom AI build.</p>
+    <div class="section-head reveal"><h2>Why we publish our operating rules</h2></div>
+    <p class="reveal">Most &ldquo;AI insights&rdquo; exist to sell software licences. We earn trust by showing how we interrogate a process before touching code, including telling you when a simpler fix beats a custom build.</p>
   </div>
 </section>
 </main>
@@ -119,7 +147,6 @@
         <div class="footer-contact">
           <a href="tel:+447366859926">UK: +44 7366 859926</a>
           <a href="tel:+447778099414">UK: +44 7778 099414</a>
-          
           <a href="mailto:hello@vinceai.co.uk">hello@vinceai.co.uk</a>
         </div>
         <ul class="social">
@@ -160,8 +187,7 @@
           <li><a href="privacy-policy.html">Privacy Policy</a></li>
           <li><a href="terms-of-service.html">Terms of Service</a></li>
           <li><a href="cookie-policy.html">Cookie Policy</a></li>
-          <li><button type="button" class="btn btn--ghost" data-consent="manage"
-                  style="padding:0;font-size:var(--fs-sm);font-weight:400;color:rgba(255,255,255,.62);text-transform:none;letter-spacing:0">Manage Cookies</button></li>
+          <li><button type="button" class="btn btn--ghost footer-manage-btn" data-consent="manage">Manage Cookies</button></li>
           <li><a href="sitemap.html">Sitemap</a></li>
         </ul>
       </div>
@@ -174,7 +200,7 @@
 
     <div class="footer-bottom">
       <p>&copy; <span data-year>2026</span> Vince AI Ltd. All rights reserved. &middot;
-         Designed &amp; built by <a href="https://www.linkedin.com/in/shahul-hameed16/" rel="noopener" style="color:rgba(255,255,255,.6);text-decoration:underline">Shahul Hameed</a></p>
+         Designed &amp; built by <a href="https://www.linkedin.com/in/shahul-hameed16/" rel="noopener">Shahul Hameed</a></p>
     </div>
   </div>
 </footer>
