@@ -406,6 +406,8 @@
   if (path.indexOf('workflow-review') !== -1) track('workflow_review_view');
   if (path.indexOf('pricing') !== -1) track('pricing_view');
   if (path.indexOf('case-studies') !== -1) track('case_study_view');
+  if (path.indexOf('services') !== -1) track('service_view', { page: path });
+  if (path.indexOf('industries') !== -1) track('industry_view', { page: path });
 })();
 
 /*!

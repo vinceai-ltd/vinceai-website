@@ -40,19 +40,19 @@
     {
       id: 'Booking A04',
       workflow: 'Consultation Request',
-      status: 'Awaiting confirmation',
-      tone: 'warn',
+      status: 'Follow-up overdue',
+      tone: 'alert',
       owner: 'Sales Desk',
       action: 'Send 15-minute slot options',
       done: false
     },
     {
       id: 'Booking A05',
-      workflow: 'Delegate Invoice',
-      status: 'Awaiting payment',
-      tone: 'alert',
-      owner: 'Accounts',
-      action: 'Re-send payment link',
+      workflow: 'Delegate Registration',
+      status: 'Joining instructions pending',
+      tone: 'warn',
+      owner: 'Administration',
+      action: 'Send joining instructions',
       done: false
     }
   ];
