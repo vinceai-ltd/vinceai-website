@@ -347,7 +347,11 @@
             track('guide_signup');
           }
           var redirect = form.querySelector('[name="redirect"]');
-          window.location.href = redirect ? redirect.value : 'thank-you.html';
+          var nextUrl = redirect ? redirect.value : 'thank-you.html';
+          if ((window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost') && nextUrl.indexOf('https://vinceai.co.uk/') === 0) {
+            nextUrl = nextUrl.replace('https://vinceai.co.uk/', '/');
+          }
+          window.location.href = nextUrl;
         } else {
           throw new Error(data.message || 'Submission failed');
         }

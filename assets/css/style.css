@@ -1038,6 +1038,8 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
   align-items: start;
 }
 .offer-spotlight h2, .offer-spotlight h3 { color: var(--white); }
+.offer-spotlight .eyebrow { color: var(--silver); }
+.cta-band .inline-link { color: var(--white); }
 .offer-spotlight p, .offer-spotlight li { color: rgba(255,255,255,.82); }
 .offer-price {
   display: inline-flex;
