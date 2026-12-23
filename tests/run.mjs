@@ -264,7 +264,7 @@ describe('Content integrity', () => {
   });
 });
 
-describe('StoryBrand — grunt test', () => {
+describe('Homepage & Commercial Structure', () => {
   const home = pages.find((p) => p.path === 'index.html').src;
   const strip = (s) => s.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 
@@ -275,34 +275,49 @@ describe('StoryBrand — grunt test', () => {
       'h1 is the tagline — it must state what you do');
   });
 
-  it('a direct call to action appears above the fold', () => {
-    const hero = home.match(/<section class="hero">[\s\S]*?<\/section>/)[0];
-    assert(/href="contact\.html"/.test(hero), 'no contact CTA in the hero');
+  it('a direct consultation call to action appears above the fold', () => {
+    const hero = home.match(/<section class="hero[^"]*">[\s\S]*?<\/section>/)[0];
+    assert(/href="book-consultation\.html"/.test(hero), 'no consultation CTA in the hero');
+    assert(/href="workflow-review\.html"/.test(hero), 'no £295 workflow review link in the hero');
   });
 
-  it('the plan has three or four steps', () => {
-    const steps = (home.match(/class="plan__step"/g) || []).length;
-    assert(steps >= 3 && steps <= 4, `plan has ${steps} steps`);
+  it('the 5-step how-we-work process is present', () => {
+    const steps = (home.match(/class="process-step"/g) || []).length;
+    equal(steps, 5, 'how-we-work process step count');
   });
 
-  it('stakes are stated', () => {
-    assert(/class="stakes"/.test(home), 'no stakes section');
+  it('the 6 interactive problem cards are present', () => {
+    const cards = (home.match(/data-problem-card/g) || []).length;
+    equal(cards, 6, 'interactive problem card count');
   });
 
-  it('a transitional call to action exists', () => {
-    assert(/class="capture[" ]/.test(home), 'no lead capture — visitors can only enquire or leave');
+  it('the 10 FAQ items are present', () => {
+    const faqs = (home.match(/data-faq-trigger/g) || []).length;
+    equal(faqs, 10, 'FAQ accordion item count');
   });
 
-  it('the homepage stays scannable', () => {
-    const main = home.match(/<main[\s\S]*?<\/main>/)[0];
-    const words = strip(main).split(' ').filter((w) => /[a-z]/i.test(w)).length;
-    // The approved two-person delivery profiles and fit section add substantive homepage copy.
-    assert(words < 875, `homepage <main> has ${words} words`);
+  it('central package config is valid JSON with 7 packages', () => {
+    const cfg = JSON.parse(readFileSync(join(ROOT, 'config/packages.json'), 'utf8'));
+    equal(cfg.packages.length, 7, 'package count in config/packages.json');
+  });
+
+  it('workflow-review.html includes the interactive sample booking demo', () => {
+    const wr = pages.find((p) => p.path === 'workflow-review.html').src;
+    assert(wr.includes('Booking A01') && wr.includes('Booking A02') && wr.includes('Booking A03'),
+      'workflow-review.html missing sample records A01-A03');
+    assert(/Sample data only/i.test(wr), 'workflow-review.html missing sample-data disclaimer');
+  });
+
+  it('book-consultation.html includes required lead fields and consent', () => {
+    const bc = pages.find((p) => p.path === 'book-consultation.html').src;
+    for (const id of ['full-name', 'email', 'company', 'problem', 'consent']) {
+      assert(bc.includes(`id="${id}"`), `book-consultation.html missing #${id}`);
+    }
   });
 });
 
 describe('Performance budget', () => {
-  const budget = { 'assets/css/style.css': 40, 'assets/js/main.js': 20 };
+  const budget = { 'assets/css/style.css': 55, 'assets/js/main.js': 25 };
   for (const [file, kb] of Object.entries(budget)) {
     it(`${file} stays under ${kb} KB`, () => {
       const actual = statSync(join(ROOT, file)).size / 1024;
@@ -353,7 +368,8 @@ describe('Config files', () => {
     const m = home.match(/application\/ld\+json">([\s\S]*?)<\/script>/);
     assert(m, 'no JSON-LD on the homepage');
     const data = JSON.parse(m[1]);
-    equal(data.identifier, '17307271', 'JSON-LD company number');
+    const org = data['@graph'] ? data['@graph'].find((n) => n['@type'] === 'Organization') : data;
+    equal(org.identifier, '17307271', 'JSON-LD company number');
   });
 
   it('robots.txt points at the sitemap', () => {

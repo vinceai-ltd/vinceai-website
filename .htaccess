@@ -21,6 +21,10 @@ Redirect 301 /services/software-development.html /services/ai-automation.html
 
   RewriteCond %{HTTP_HOST} ^www\.vinceai\.co\.uk [NC]
   RewriteRule ^ https://vinceai.co.uk%{REQUEST_URI} [L,R=301]
+
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME}\.html -f
+  RewriteRule ^(.+?)/?$ $1.html [L]
 </IfModule>
 
 # --- Security headers ---

@@ -1,6 +1,6 @@
 # Vince AI Ltd
 
-> Practical AI automation, systems integration, and live business intelligence for UK businesses. Fixed-scope delivery by senior engineers, end to end.
+> Practical software development, workflow automation, CRM/ERP integration, Microsoft 365 consultancy, and live business intelligence for UK businesses.
 
 - Legal Name: Vince AI Ltd (Registered in England and Wales, Company No. 17307271)
 - Founded: June 2026
@@ -9,27 +9,25 @@
 - Email: hello@vinceai.co.uk
 - Telephone: +44 7366 859926, +44 7778 099414
 
+## Priority Offers & Entry Points
+
+- [Request a Free 15-Minute Consultation](https://vinceai.co.uk/book-consultation.html): £0 diagnostic call
+- [Workflow & Booking Review](https://vinceai.co.uk/workflow-review.html): £295 fixed fee (proposed offer; 2 working days after walkthrough and payment)
+- [Packages & Pricing](https://vinceai.co.uk/pricing.html): Full commercial structure from £0 to £9,000+ and monthly support
+
 ## Core Services
 
-- [AI & Workflow Automation](https://vinceai.co.uk/services/ai-automation.html): Production chatbots, document extraction, RAG pipelines, and human-in-the-loop workflows with evaluation harnesses and cost ceilings.
-- [Systems & ERP/CRM Integration](https://vinceai.co.uk/services/systems-integration.html): Deterministic connectors across HubSpot, Zoho, Odoo, SAP, and Microsoft 365 without manual re-keying.
-- [Live Business Intelligence & Power BI](https://vinceai.co.uk/services/data-analytics.html): SQL pipelines, metric modelling, and live executive dashboards.
-- [Ongoing Retainers & Governance](https://vinceai.co.uk/services/retainers.html): Continuous connector monitoring, prompt regression testing, quarterly UK GDPR reviews, and fractional technical leadership.
+- [AI & Workflow Automation](https://vinceai.co.uk/services/ai-automation.html)
+- [Custom Software Development](https://vinceai.co.uk/custom-software-development.html)
+- [CRM & ERP Integration](https://vinceai.co.uk/services/systems-integration.html)
+- [Business Intelligence & Analytics](https://vinceai.co.uk/services/data-analytics.html)
+- [Cloud & Microsoft 365 Solutions](https://vinceai.co.uk/microsoft-365-consultancy.html)
+- [IT Consultancy & Support](https://vinceai.co.uk/services/retainers.html)
 
-## Standard Packages
+## Case Studies & Company
 
-- AI Readiness Audit: From £3,500 (5 days, fixed scope and roadmap)
-- Automation Sprint: From £9,000 (2 weeks, one production workflow)
-- Microsoft 365 Review: From £2,500 (3 days, security, defaults, and licences)
-- Automation Continuity Retainer: £1,250 / month
-- Fractional Head of AI & Operations Retainer: £2,750 / month
-
-## Company & Legal
-
-- [About & Delivery Team](https://vinceai.co.uk/about.html)
+- [Case Studies](https://vinceai.co.uk/case-studies.html): Global Innovation for Research & Skills Development and Nawins Education
+- [Solutions](https://vinceai.co.uk/solutions.html)
 - [Industries](https://vinceai.co.uk/industries.html)
-- [Field Notes & Decision Frameworks](https://vinceai.co.uk/insights.html)
+- [About](https://vinceai.co.uk/about.html)
 - [Contact](https://vinceai.co.uk/contact.html)
-- [Privacy Policy](https://vinceai.co.uk/privacy-policy.html)
-- [Terms of Service](https://vinceai.co.uk/terms-of-service.html)
-- [Cookie Policy](https://vinceai.co.uk/cookie-policy.html)
