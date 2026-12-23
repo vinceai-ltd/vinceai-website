@@ -16,7 +16,8 @@ export async function onRequestPost(context) {
     }
 
     // 1. Retrieve relevant grounded records from D1 database
-    const tokens = message.toLowerCase().replace(/[^a-z0-9\s£]/g, ' ').split(/\s+/).filter(w => w.length >= 3).slice(0, 6);
+    const STOP = new Set(['what','when','where','which','with','your','that','this','from','have','does','will','they','them','about','into','there','their','included','include','charge']);
+    const tokens = message.toLowerCase().replace(/[^a-z0-9\s£]/g, ' ').split(/\s+/).filter(w => (w.length >= 3 || w === 'ai') && !STOP.has(w)).slice(0, 8);
     let rows = [];
     if (env.ENQUIRIES_DB) {
       const { results } = await env.ENQUIRIES_DB.prepare(
@@ -24,8 +25,16 @@ export async function onRequestPost(context) {
       ).all();
       const all = results || [];
       const scored = all.map(r => {
-        const hay = `${r.title} ${r.keywords} ${r.content}`.toLowerCase();
-        const score = tokens.reduce((acc, t) => acc + (hay.includes(t) ? 1 : 0), 0);
+        const kw = r.keywords.toLowerCase();
+        const title = r.title.toLowerCase();
+        const body = r.content.toLowerCase();
+        const score = tokens.reduce((acc, t) => {
+          let s = 0;
+          if (kw.includes(t)) s += 3;
+          if (title.includes(t)) s += 2;
+          if (body.includes(t)) s += 1;
+          return acc + s;
+        }, 0);
         return { ...r, score };
       }).sort((a, b) => b.score - a.score);
 
@@ -39,6 +48,7 @@ export async function onRequestPost(context) {
     // 2. Run Cloudflare Workers AI grounded on the D1 context
     let reply = '';
     let modelUsed = 'd1-fallback';
+    let aiNote = '';
 
     if (env.AI && typeof env.AI.run === 'function') {
       try {
@@ -68,13 +78,15 @@ export async function onRequestPost(context) {
           modelUsed = '@cf/meta/llama-3.1-8b-instruct';
         }
       } catch (aiErr) {
-        // Fall through cleanly to grounded D1 response
+        aiNote = aiErr && aiErr.message ? String(aiErr.message).slice(0, 120) : 'ai_error';
       }
+    } else {
+      aiNote = 'no_ai_binding';
     }
 
     if (!reply) {
       reply = rows.length
-        ? `${rows[0].content} You can also request a free 15-minute consultation at /book-consultation or email hello@vinceai.co.uk.`
+        ? rows.slice(0, 2).map(r => r.content).join(' ') + ' You can request a free 15-minute consultation at /book-consultation or email hello@vinceai.co.uk.'
         : 'Vince AI Ltd helps UK businesses automate repetitive work, connect CRM/ERP systems, and build custom software. Request a free 15-minute consultation at /book-consultation or explore our £295 Workflow Review at /workflow-review.';
     }
 
@@ -90,6 +102,7 @@ export async function onRequestPost(context) {
       sessionId,
       reply,
       model: modelUsed,
+      aiNote: aiNote || undefined,
       sources: rows.map(r => ({ title: r.title, url: r.url }))
     });
   } catch (err) {
