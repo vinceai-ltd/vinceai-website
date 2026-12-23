@@ -64,7 +64,7 @@ export async function onRequestPost(context) {
           dbContext || 'Vince AI Ltd helps UK businesses automate repetitive work, integrate CRM/ERP systems, and build custom software. Contact hello@vinceai.co.uk.'
         ].join('\n');
 
-        const aiRes = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
+        const aiRes = await env.AI.run('@cf/meta/llama-3.3-70b-instruct-fp8-fast', {
           messages: [
             { role: 'system', content: systemPrompt },
             { role: 'user', content: message }
@@ -75,7 +75,7 @@ export async function onRequestPost(context) {
 
         if (aiRes && typeof aiRes.response === 'string' && aiRes.response.trim()) {
           reply = aiRes.response.trim();
-          modelUsed = '@cf/meta/llama-3.1-8b-instruct';
+          modelUsed = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
         }
       } catch (aiErr) {
         aiNote = aiErr && aiErr.message ? String(aiErr.message).slice(0, 120) : 'ai_error';
