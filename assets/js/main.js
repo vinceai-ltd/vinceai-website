@@ -65,7 +65,7 @@
     });
 
     window.addEventListener('resize', function () {
-      if (window.innerWidth > 820) setNav(false);
+      if (window.innerWidth > 1020) setNav(false);
     });
   }
 
@@ -106,26 +106,74 @@
   });
 
   /* ---------------------------------------------------------------
-   * 5. Contact-form context from service CTAs
+   * 5. Contact & consultation form context from URL parameters
    * ------------------------------------------------------------- */
+  var params = new URLSearchParams(window.location.search);
   var serviceSelect = $('#service');
   if (serviceSelect) {
-    var requestedService = new URLSearchParams(window.location.search).get('service');
+    var requestedService = params.get('service') || params.get('package');
     var serviceLabels = {
       'ai-automation': 'AI & Workflow Automation',
-      'systems-integration': 'Systems & ERP/CRM Integration',
-      'data-analytics': 'Live Business Intelligence & Power BI',
-      'retainer': 'Ongoing Retainers & Governance'
+      'custom-software': 'Custom Software Development',
+      'systems-integration': 'CRM & ERP Integration',
+      'data-analytics': 'Business Intelligence & Analytics',
+      'microsoft-365': 'Cloud & Microsoft 365 Solutions',
+      'it-consultancy': 'IT Consultancy & Digital Transformation',
+      'retainer': 'Managed Technology Support',
+      'workflow-review': 'Workflow & Booking Review (£295)',
+      'discovery-consultation': 'Free 15-Minute Consultation',
+      'digital-process-assessment': 'Digital Process Assessment (From £750)',
+      'small-business-automation': 'Small Business Automation (From £1,500)',
+      'ai-readiness-audit': 'AI Readiness Audit (From £3,500)',
+      'automation-sprint': 'Automation Sprint (From £9,000)',
+      'managed-technology-support': 'Managed Technology Support (From £1,850/mo)'
     };
     var requestedLabel = serviceLabels[requestedService];
     if (requestedLabel) {
       var matchingOption = Array.prototype.find.call(
         serviceSelect.options,
-        function (option) { return option.textContent === requestedLabel; }
+        function (option) {
+          return option.textContent === requestedLabel || option.value === requestedService;
+        }
       );
       if (matchingOption) serviceSelect.value = matchingOption.value;
     }
   }
+
+  /* ---------------------------------------------------------------
+   * 5b. Interactive Problem Cards & FAQ Accordions
+   * ------------------------------------------------------------- */
+  $$('[data-problem-card]').forEach(function (card) {
+    var btn = card.querySelector('[data-problem-toggle]');
+    var panel = card.querySelector('.problem-card__panel');
+    if (!btn || !panel) return;
+    var toggleCard = function () {
+      var expanded = card.getAttribute('aria-expanded') === 'true';
+      card.setAttribute('aria-expanded', String(!expanded));
+      btn.setAttribute('aria-expanded', String(!expanded));
+      panel.hidden = expanded;
+      if (!expanded) track('demo_interaction', { component: 'problem_card', card_id: card.id || 'unknown' });
+    };
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      toggleCard();
+    });
+    card.addEventListener('click', function (e) {
+      if (e.target.closest('a, button')) return;
+      toggleCard();
+    });
+  });
+
+  $$('[data-faq-trigger]').forEach(function (trigger) {
+    var panelId = trigger.getAttribute('aria-controls');
+    var panel = panelId ? document.getElementById(panelId) : null;
+    if (!panel) return;
+    trigger.addEventListener('click', function () {
+      var expanded = trigger.getAttribute('aria-expanded') === 'true';
+      trigger.setAttribute('aria-expanded', String(!expanded));
+      panel.hidden = expanded;
+    });
+  });
 
   /* ---------------------------------------------------------------
    * 6. Thank-you page context for guide signups
@@ -191,13 +239,13 @@
       return f.type !== 'submit' && f.type !== 'hidden' && f.name !== 'botcheck';
     });
 
-    var isContactForm = Boolean(form.querySelector('#message'));
+    var isContactForm = Boolean(form.querySelector('#message') || form.querySelector('#problem'));
     var started = false;
     if (isContactForm) {
       form.addEventListener('input', function () {
         if (started) return;
         started = true;
-        track('form_start');
+        track('contact_form_start', { page: window.location.pathname });
       }, true);
     }
 
@@ -209,6 +257,9 @@
       });
     });
 
+    var lastSubmitAt = 0;
+    var lastSubmitSig = '';
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
 
@@ -218,12 +269,25 @@
       });
       if (invalidFields.length) {
         if (isContactForm) {
-          track('form_validation_blocked', {
-            fields: invalidFields.map(function (f) { return f.id; }).join(',')
+          track('contact_form_error', {
+            reason: 'validation',
+            field_count: invalidFields.length
           });
         }
         invalidFields[0].focus();
         invalidFields[0].scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
+        return;
+      }
+
+      var now = Date.now();
+      var emailField = form.querySelector('[type="email"]');
+      var sig = (emailField ? emailField.value.trim().toLowerCase() : '') + '|' + window.location.pathname;
+      if (now - lastSubmitAt < 15000 && sig === lastSubmitSig) {
+        var globalDupErr = form.querySelector('#form-global-error');
+        if (globalDupErr) {
+          globalDupErr.textContent = 'Your enquiry was just submitted. Please wait a few seconds before sending again.';
+          globalDupErr.classList.add('is-visible');
+        }
         return;
       }
 
@@ -235,6 +299,33 @@
       if (globalErr) { globalErr.textContent = ''; globalErr.classList.remove('is-visible'); }
 
       var formData = new FormData(form);
+      var urlParams = new URLSearchParams(window.location.search);
+      var attribution = {
+        landing_page: window.location.pathname,
+        referrer: document.referrer || 'direct',
+        utm_source: urlParams.get('utm_source') || '',
+        utm_medium: urlParams.get('utm_medium') || '',
+        utm_campaign: urlParams.get('utm_campaign') || '',
+        submitted_at: new Date().toISOString()
+      };
+      Object.keys(attribution).forEach(function (k) {
+        if (!formData.has(k)) formData.append(k, attribution[k]);
+      });
+
+      /* Store local lead log (strictly browser-local, never sent to analytics) */
+      try {
+        var stored = JSON.parse(window.localStorage.getItem('vinceai_local_leads') || '[]');
+        stored.push({
+          submitted_at: attribution.submitted_at,
+          landing_page: attribution.landing_page,
+          utm_source: attribution.utm_source,
+          utm_medium: attribution.utm_medium,
+          utm_campaign: attribution.utm_campaign,
+          service: formData.get('service') || 'General',
+          industry: formData.get('industry') || ''
+        });
+        window.localStorage.setItem('vinceai_local_leads', JSON.stringify(stored.slice(-25)));
+      } catch (err) {}
 
       fetch('https://api.web3forms.com/submit', {
         method: 'POST',
@@ -243,23 +334,32 @@
       .then(function (res) { return res.json(); })
       .then(function (data) {
         if (data.success) {
+          lastSubmitAt = Date.now();
+          lastSubmitSig = sig;
           if (isContactForm) {
-            track('enquiry_submitted', {
-              enquiry_type: (document.querySelector('#enquiry-type') || {}).value || 'unknown',
-              service: (document.querySelector('#service') || {}).value || 'unspecified'
+            track('contact_form_success', {
+              service: (form.querySelector('#service') || {}).value || 'unspecified'
             });
+            if (form.querySelector('#meeting-time')) {
+              track('meeting_request', { source: window.location.pathname });
+            }
           } else {
             track('guide_signup');
           }
           var redirect = form.querySelector('[name="redirect"]');
-          window.location.href = redirect ? redirect.value : 'thank-you.html';
+          var nextUrl = redirect ? redirect.value : 'thank-you.html';
+          if ((window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost') && nextUrl.indexOf('https://vinceai.co.uk/') === 0) {
+            nextUrl = nextUrl.replace('https://vinceai.co.uk/', '/');
+          }
+          window.location.href = nextUrl;
         } else {
           throw new Error(data.message || 'Submission failed');
         }
       })
       .catch(function () {
         if (btn) { btn.disabled = false; btn.innerHTML = origLabel; }
-        var msg = 'Something went wrong. Please try again or email hello@vinceai.co.uk.';
+        track('contact_form_error', { reason: 'network_or_provider' });
+        var msg = 'Submission could not be completed automatically. Please email hello@vinceai.co.uk or call +44 7366 859926.';
         if (globalErr) {
           globalErr.textContent = msg;
           globalErr.classList.add('is-visible');
@@ -279,15 +379,15 @@
   });
 
   /* ---------------------------------------------------------------
-   * 9. Conversion instrumentation — Croll & Yoskovitz, "Lean Analytics"
-   *    Pageviews are a vanity metric; enquiry rate is the ratio that matters.
+   * 9. Conversion instrumentation (no PII sent in any event)
    * ------------------------------------------------------------- */
-  $$('a[href*="contact.html"]').forEach(function (a) {
+  $$('a[href*="contact.html"], a[href*="book-consultation.html"]').forEach(function (a) {
     a.addEventListener('click', function () {
-      track('cta_click', {
+      track('consultation_cta_click', {
         location: a.closest('header') ? 'header'
           : a.closest('footer') ? 'footer'
-          : a.closest('.hero') ? 'hero' : 'body'
+          : a.closest('.hero') ? 'hero' : 'body',
+        target: a.getAttribute('href')
       });
     });
   });
@@ -298,6 +398,16 @@
   $$('a[href^="mailto:"]').forEach(function (a) {
     a.addEventListener('click', function () { track('email_click'); });
   });
+  $$('a[href*="wa.me"], a[href*="whatsapp"]').forEach(function (a) {
+    a.addEventListener('click', function () { track('whatsapp_click'); });
+  });
+
+  var path = window.location.pathname;
+  if (path.indexOf('workflow-review') !== -1) track('workflow_review_view');
+  if (path.indexOf('pricing') !== -1) track('pricing_view');
+  if (path.indexOf('case-studies') !== -1) track('case_study_view');
+  if (path.indexOf('services') !== -1) track('service_view', { page: path });
+  if (path.indexOf('industries') !== -1) track('industry_view', { page: path });
 })();
 
 /*!

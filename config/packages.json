@@ -1,0 +1,186 @@
+{
+  "currency": "GBP",
+  "vatNote": "Vince AI Ltd is not currently VAT registered. VAT is not charged.",
+  "approvalNote": "All seven commercial packages are approved by management. Online payment collection is not active on this website; engagements are scoped and invoiced directly.",
+  "packages": [
+    {
+      "id": "discovery-consultation",
+      "tier": 1,
+      "name": "Free Discovery Consultation",
+      "price": "£0",
+      "priceNumeric": 0,
+      "billing": "15 minutes",
+      "timeline": "Within 1 working day",
+      "approvalStatus": "approved",
+      "intendedCustomer": "UK SME directors, operations leads, and founders exploring where software or automation can save staff time.",
+      "problemSolved": "Uncertainty over whether a bottleneck needs custom software, simple configuration, or process cleanup.",
+      "deliverables": [
+        "15-minute diagnostic call with a senior engineer",
+        "Initial assessment of your current systems and bottleneck",
+        "Honest recommendation on whether a Workflow Review, Audit, or simpler fix fits best"
+      ],
+      "exclusions": [
+        "Written architecture specification",
+        "Hands-on system access or configuration",
+        "Binding implementation quote without follow-up scoping"
+      ],
+      "ctaLabel": "Request a Free Consultation",
+      "ctaHref": "book-consultation.html?package=discovery-consultation"
+    },
+    {
+      "id": "workflow-review",
+      "tier": 2,
+      "name": "Workflow & Booking Review",
+      "price": "£295",
+      "priceNumeric": 295,
+      "billing": "fixed fee",
+      "timeline": "2 working days after walkthrough & payment",
+      "approvalStatus": "approved",
+      "featured": true,
+      "intendedCustomer": "Training providers, education consultancies, event organisers, and SMEs losing enquiries or bookings in spreadsheets and inboxes.",
+      "problemSolved": "Missed customer enquiries, unconfirmed bookings, and manual admin hand-offs across one core workflow.",
+      "deliverables": [
+        "One focused workflow assessment",
+        "Current-state process map",
+        "Identification of follow-up and handover gaps",
+        "Practical improvement recommendations",
+        "Editable tracking template",
+        "20-minute handover call"
+      ],
+      "exclusions": [
+        "Custom software implementation",
+        "Production system integrations",
+        "Third-party software licence costs",
+        "Ongoing technical support",
+        "Live personal data processing during the review"
+      ],
+      "ctaLabel": "Request My Workflow Review",
+      "ctaHref": "book-consultation.html?package=workflow-review"
+    },
+    {
+      "id": "digital-process-assessment",
+      "tier": 3,
+      "name": "Digital Process Assessment",
+      "price": "From £750",
+      "priceNumeric": 750,
+      "billing": "fixed scope",
+      "timeline": "3 to 4 working days",
+      "approvalStatus": "approved",
+      "intendedCustomer": "Growing teams with 2 to 4 disconnected tools (CRM, booking, invoicing, email) needing a clear integration blueprint.",
+      "problemSolved": "Manual re-keying between systems and lack of visibility across the customer lifecycle.",
+      "deliverables": [
+        "Multi-system workflow and data-flow audit",
+        "Integration architecture and tool-rationalisation options",
+        "Prioritised build roadmap with fixed-price stage estimates",
+        "30-minute leadership walkthrough"
+      ],
+      "exclusions": [
+        "Production code or live connector deployment",
+        "Third-party subscription fees",
+        "Data migration execution"
+      ],
+      "ctaLabel": "Request Process Assessment",
+      "ctaHref": "book-consultation.html?package=digital-process-assessment"
+    },
+    {
+      "id": "small-business-automation",
+      "tier": 4,
+      "name": "Small Business Automation",
+      "price": "From £1,500",
+      "priceNumeric": 1500,
+      "billing": "fixed scope",
+      "timeline": "5 to 10 working days",
+      "approvalStatus": "approved",
+      "intendedCustomer": "SMEs ready to automate one concrete workflow such as enquiry routing, booking confirmation, or CRM-to-invoicing sync.",
+      "problemSolved": "Repetitive daily admin that slows down customer responses and introduces manual copy-paste errors.",
+      "deliverables": [
+        "One production workflow built and tested end to end",
+        "Deterministic API/webhook integration with error alerting",
+        "Team handover documentation and training session",
+        "14-day post-launch warranty"
+      ],
+      "exclusions": [
+        "Multi-department ERP re-architecture",
+        "Third-party Make, Zapier, or Microsoft 365 licences",
+        "Long-term SLA support beyond warranty"
+      ],
+      "ctaLabel": "Scope Small Business Automation",
+      "ctaHref": "book-consultation.html?package=small-business-automation"
+    },
+    {
+      "id": "ai-readiness-audit",
+      "tier": 5,
+      "name": "AI Readiness Audit",
+      "price": "From £3,500",
+      "priceNumeric": 3500,
+      "billing": "fixed scope",
+      "timeline": "5 working days",
+      "approvalStatus": "verified",
+      "intendedCustomer": "Established UK businesses evaluating where AI, document extraction, or Microsoft 365 automation will pay back safely.",
+      "problemSolved": "Unclear AI priorities, shadow AI usage, or stalled pilots that lack data governance and ROI clarity.",
+      "deliverables": [
+        "Workflow, data-boundary, and Microsoft 365 security review",
+        "Evaluation of deterministic vs AI opportunities",
+        "UK GDPR and human-in-the-loop risk assessment",
+        "Written architecture and costed implementation roadmap"
+      ],
+      "exclusions": [
+        "Full production software build",
+        "Third-party cloud or LLM API usage charges",
+        "Legal sign-off (technical governance input only)"
+      ],
+      "ctaLabel": "Request AI Readiness Audit",
+      "ctaHref": "book-consultation.html?package=ai-readiness-audit"
+    },
+    {
+      "id": "automation-sprint",
+      "tier": 6,
+      "name": "Automation Sprint",
+      "price": "From £9,000",
+      "priceNumeric": 9000,
+      "billing": "fixed scope",
+      "timeline": "2 weeks",
+      "approvalStatus": "verified",
+      "intendedCustomer": "Operations-heavy organisations needing a production AI workflow, custom integration, or live Power BI pipeline shipped rapidly.",
+      "problemSolved": "High-volume operational bottlenecks, complex ERP/CRM silos, or stalled internal AI prototypes.",
+      "deliverables": [
+        "End-to-end production build of a scoped automation or integration",
+        "Evaluation harness, cost ceilings, and human approval gates",
+        "Full source code, architecture docs, and operator training",
+        "30-day post-launch warranty"
+      ],
+      "exclusions": [
+        "Unscoped feature additions mid-sprint",
+        "Third-party SaaS/cloud infrastructure bills",
+        "Ongoing monthly retainer monitoring"
+      ],
+      "ctaLabel": "Request an Automation Sprint",
+      "ctaHref": "book-consultation.html?package=automation-sprint"
+    },
+    {
+      "id": "managed-technology-support",
+      "tier": 7,
+      "name": "Managed Technology Support",
+      "price": "From £1,850",
+      "priceNumeric": 1850,
+      "billing": "per month",
+      "timeline": "Monthly rolling or quarterly",
+      "approvalStatus": "approved",
+      "intendedCustomer": "Businesses running live automations, integrations, or custom portals that want proactive monitoring and senior engineering capacity.",
+      "problemSolved": "Silent webhook failures, API changes, model drift, and lack of in-house technical ownership.",
+      "deliverables": [
+        "Proactive connector, webhook, and pipeline health monitoring",
+        "Monthly engineering hours for refinements and new automations",
+        "Quarterly UK GDPR, access, and cost review",
+        "Priority response from senior engineers"
+      ],
+      "exclusions": [
+        "Major new platform builds (scoped separately)",
+        "24/7 out-of-hours hardware/desktop support",
+        "Third-party software licence fees"
+      ],
+      "ctaLabel": "Discuss Managed Support",
+      "ctaHref": "book-consultation.html?package=managed-technology-support"
+    }
+  ]
+}
