@@ -327,6 +327,31 @@
         window.localStorage.setItem('vinceai_local_leads', JSON.stringify(stored.slice(-25)));
       } catch (err) {}
 
+      /* Durable D1 persistence alongside Web3Forms (best-effort, non-blocking) */
+      if (isContactForm) {
+        try {
+          fetch('/api/enquiry', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              full_name: formData.get('full-name') || ((formData.get('first-name') || '') + ' ' + (formData.get('last-name') || '')).trim(),
+              business_email: formData.get('email') || '',
+              company_name: formData.get('company') || 'Not provided',
+              phone: formData.get('phone') || '',
+              industry: formData.get('industry') || '',
+              service_interest: formData.get('service') || '',
+              business_problem: formData.get('problem') || formData.get('message') || '',
+              budget: formData.get('budget') || '',
+              landing_page: attribution.landing_page,
+              referrer: attribution.referrer,
+              utm_source: attribution.utm_source,
+              utm_medium: attribution.utm_medium,
+              utm_campaign: attribution.utm_campaign
+            })
+          }).catch(function () {});
+        } catch (err) {}
+      }
+
       fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         body: formData

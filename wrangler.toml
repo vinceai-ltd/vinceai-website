@@ -1,0 +1,11 @@
+name = "vinceai-website"
+compatibility_date = "2026-12-23"
+pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "ENQUIRIES_DB"
+database_name = "vinceai-enquiries"
+database_id = "e7c7b61c-cc3c-423e-a42e-23a68d0cbc2a"
+
+[ai]
+binding = "AI"
