@@ -1,13 +1,21 @@
 /**
  * Vince AI Ltd — Google Sheets CRM Webhook (Server-Side Google Apps Script)
  * Target Spreadsheet ID: 1V8qCu4hAB5dhbtqPJBMKkmxtjOVErATTL7wQ3fsANik
- * Target Tab: Website Enquiries (append-only; never touches Weekly/Accounts/Receipts formulas)
+ * Target Tab: Website Enquiries (append-only; never touches Weekly/Accounts/Actions/Receipts/Clients/Tasks)
+ *
+ * Verified Sheet Layout:
+ * - Column A reserved as navigation gutter
+ * - Column headers begin on Row 5 (Columns B..T)
+ * - Data entry begins on Row 6
  *
  * DEPLOYMENT NOTE: Do NOT deploy live or store secrets in frontend JS.
  * Store WEBHOOK_SECRET in Apps Script Project Properties (ScriptProperties).
  */
 
 const TAB_NAME = 'Website Enquiries';
+const HEADER_ROW = 5;
+const FIRST_DATA_ROW = 6;
+const START_COL = 2; // Column B (Column A is navigation gutter)
 
 const HEADERS = [
   'Unique lead ID',
@@ -31,16 +39,10 @@ const HEADERS = [
   'Internal notes'
 ];
 
-/**
- * Prevent spreadsheet formula injection (=, +, -, @, tab, CR)
- */
 function sanitizeCell(value) {
   const str = String(value == null ? '' : value).trim();
   if (!str) return '';
-  if (/^[=+\-@\t\r]/.test(str)) {
-    return "'" + str;
-  }
-  return str;
+  return /^[=+\-@\t\r]/.test(str) ? "'" + str : str;
 }
 
 function isValidEmail(email) {
@@ -69,18 +71,22 @@ function doPost(e) {
     let sheet = ss.getSheetByName(TAB_NAME);
     if (!sheet) {
       sheet = ss.insertSheet(TAB_NAME);
-      sheet.appendRow(HEADERS);
-      sheet.setFrozenRows(1);
+      sheet.getRange(HEADER_ROW, START_COL, 1, HEADERS.length).setValues([HEADERS]);
+      sheet.setFrozenRows(HEADER_ROW);
     }
 
-    // Duplicate protection: reject same email submitted within the same UTC hour
     const emailNorm = String(payload.business_email).trim().toLowerCase();
     const submittedAt = payload.submitted_at || new Date().toISOString();
     const hourPrefix = submittedAt.slice(0, 13);
     const lastRow = sheet.getLastRow();
-    if (lastRow > 1) {
-      const recent = sheet.getRange(Math.max(2, lastRow - 50), 2, Math.min(50, lastRow - 1), 3).getValues();
-      const duplicate = recent.some((r) => String(r[0]).slice(0, 13) === hourPrefix && String(r[2]).replace(/^'/, '').toLowerCase() === emailNorm);
+
+    if (lastRow >= FIRST_DATA_ROW) {
+      const scanStart = Math.max(FIRST_DATA_ROW, lastRow - 50);
+      const numRows = lastRow - scanStart + 1;
+      const recent = sheet.getRange(scanStart, START_COL + 1, numRows, 3).getValues();
+      const duplicate = recent.some(
+        (r) => String(r[0]).slice(0, 13) === hourPrefix && String(r[2]).replace(/^'/, '').toLowerCase() === emailNorm
+      );
       if (duplicate) {
         return jsonResponse({ ok: true, duplicate: true, message: 'Already recorded' });
       }
@@ -105,14 +111,15 @@ function doPost(e) {
       sanitizeCell(payload.lead_source || 'direct'),
       sanitizeCell(payload.utm_campaign || ''),
       sanitizeCell('Explicit GDPR consent granted at ' + submittedAt),
-      sanitizeCell('Unassigned (Triage)'),
+      sanitizeCell('Safrin Fathima (Operations Triage)'),
       sanitizeCell('New Enquiry'),
       sanitizeCell(followUp),
       sanitizeCell('')
     ];
 
-    sheet.appendRow(row);
-    return jsonResponse({ ok: true, lead_id: leadId });
+    const targetRow = Math.max(FIRST_DATA_ROW, lastRow + 1);
+    sheet.getRange(targetRow, START_COL, 1, row.length).setValues([row]);
+    return jsonResponse({ ok: true, lead_id: leadId, row: targetRow });
   } catch (err) {
     return jsonResponse({ ok: false, error: 'Server error' });
   }

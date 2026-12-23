@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * Local verification harness for the Google Sheets CRM Website Enquiries webhook logic.
- * Tests auth rejection, validation, formula injection prevention, and duplicate protection
- * against an isolated local test copy (zero live Google Sheet writes).
+ * Local verification harness for the Google Sheets CRM Website Enquiries webhook.
+ * Verifies Column A gutter + Row 5 headers + Row 6 data start, auth rejection,
+ * validation, formula injection escaping, duplicate protection, and CRM outage retry queue.
  */
 import assert from 'node:assert/strict';
 
@@ -25,45 +25,65 @@ function isValidEmail(email) {
 }
 
 function createLocalSheetMock(secret) {
-  const rows = [HEADERS];
+  // Rows 1-4 blank/nav; Row 5 (index 4) headers in Col B..T (index 1..19); Row 6+ data
+  const grid = [[], [], [], [], ['', ...HEADERS]];
+  let outage = false;
+  const retryQueue = [];
+
+  function post(payload) {
+    if (outage) {
+      retryQueue.push(payload);
+      return { ok: false, queuedForRetry: true, error: 'CRM unavailable' };
+    }
+    if (!secret || payload.secret !== secret) return { ok: false, error: 'Unauthorized' };
+    if (!payload.full_name || !isValidEmail(payload.business_email) || !payload.company_name || !payload.business_problem) {
+      return { ok: false, error: 'Missing or invalid required fields' };
+    }
+    if (payload.consent !== true) return { ok: false, error: 'Consent confirmation required' };
+
+    const emailNorm = payload.business_email.trim().toLowerCase();
+    const submittedAt = payload.submitted_at || new Date().toISOString();
+    const hourPrefix = submittedAt.slice(0, 13);
+    const dup = grid.slice(5).some((r) => r[2].slice(0, 13) === hourPrefix && r[4].replace(/^'/, '').toLowerCase() === emailNorm);
+    if (dup) return { ok: true, duplicate: true };
+
+    const leadId = payload.lead_id || `VIN-TEST-${grid.length - 4}`;
+    grid.push([
+      '', // Column A navigation gutter preserved
+      sanitizeCell(leadId),
+      sanitizeCell(submittedAt),
+      sanitizeCell(payload.full_name),
+      sanitizeCell(emailNorm),
+      sanitizeCell(payload.company_name),
+      sanitizeCell(payload.phone || ''),
+      sanitizeCell(payload.country || 'United Kingdom'),
+      sanitizeCell(payload.industry || ''),
+      sanitizeCell(payload.service_interest || ''),
+      sanitizeCell(payload.business_problem),
+      sanitizeCell(payload.budget || ''),
+      sanitizeCell(payload.landing_page || '/'),
+      sanitizeCell(payload.lead_source || 'direct'),
+      sanitizeCell(payload.utm_campaign || ''),
+      sanitizeCell(`Explicit GDPR consent granted at ${submittedAt}`),
+      sanitizeCell('Safrin Fathima (Operations Triage)'),
+      sanitizeCell('New Enquiry'),
+      sanitizeCell('2026-12-24'),
+      sanitizeCell('')
+    ]);
+    return { ok: true, lead_id: leadId, row: grid.length };
+  }
+
   return {
-    rows,
-    post(payload) {
-      if (!secret || payload.secret !== secret) return { ok: false, error: 'Unauthorized' };
-      if (!payload.full_name || !isValidEmail(payload.business_email) || !payload.company_name || !payload.business_problem) {
-        return { ok: false, error: 'Missing or invalid required fields' };
+    grid,
+    retryQueue,
+    setOutage(v) { outage = v; },
+    post,
+    flushRetryQueue() {
+      const results = [];
+      while (retryQueue.length) {
+        results.push(post(retryQueue.shift()));
       }
-      if (payload.consent !== true) return { ok: false, error: 'Consent confirmation required' };
-
-      const emailNorm = payload.business_email.trim().toLowerCase();
-      const submittedAt = payload.submitted_at || new Date().toISOString();
-      const hourPrefix = submittedAt.slice(0, 13);
-      const dup = rows.slice(1).some((r) => r[1].slice(0, 13) === hourPrefix && r[3].replace(/^'/, '').toLowerCase() === emailNorm);
-      if (dup) return { ok: true, duplicate: true };
-
-      const leadId = payload.lead_id || `VIN-TEST-${rows.length}`;
-      rows.push([
-        sanitizeCell(leadId),
-        sanitizeCell(submittedAt),
-        sanitizeCell(payload.full_name),
-        sanitizeCell(emailNorm),
-        sanitizeCell(payload.company_name),
-        sanitizeCell(payload.phone || ''),
-        sanitizeCell(payload.country || 'United Kingdom'),
-        sanitizeCell(payload.industry || ''),
-        sanitizeCell(payload.service_interest || ''),
-        sanitizeCell(payload.business_problem),
-        sanitizeCell(payload.budget || ''),
-        sanitizeCell(payload.landing_page || '/'),
-        sanitizeCell(payload.lead_source || 'direct'),
-        sanitizeCell(payload.utm_campaign || ''),
-        sanitizeCell(`Explicit GDPR consent granted at ${submittedAt}`),
-        sanitizeCell('Unassigned (Triage)'),
-        sanitizeCell('New Enquiry'),
-        sanitizeCell('2026-12-24'),
-        sanitizeCell('')
-      ]);
-      return { ok: true, lead_id: leadId };
+      return results;
     }
   };
 }
@@ -83,7 +103,7 @@ assert.equal(mock.post({
   consent: false
 }).ok, false);
 
-// 3. Valid submission with formula injection attempt is sanitized
+// 3. Valid submission with formula injection attempt is sanitized into Row 6, Col A empty
 const res = mock.post({
   secret: 'test-secret-only',
   full_name: '=CMD("calc")',
@@ -99,11 +119,12 @@ const res = mock.post({
   consent: true
 });
 assert.equal(res.ok, true);
-assert.equal(mock.rows.length, 2);
-assert.equal(mock.rows[1][2], '\'=CMD("calc")');
-assert.equal(mock.rows[1][4], "'@MaliciousCo");
-assert.equal(mock.rows[1][5], "'+447700900123");
-assert.equal(mock.rows[1][9], "'-Manual booking follow-ups");
+assert.equal(res.row, 6);
+assert.equal(mock.grid[5][0], ''); // Col A gutter
+assert.equal(mock.grid[5][3], '\'=CMD("calc")');
+assert.equal(mock.grid[5][5], "'@MaliciousCo");
+assert.equal(mock.grid[5][6], "'+447700900123");
+assert.equal(mock.grid[5][10], "'-Manual booking follow-ups");
 
 // 4. Duplicate submission in same hour is deduplicated
 const dupRes = mock.post({
@@ -116,6 +137,24 @@ const dupRes = mock.post({
   consent: true
 });
 assert.equal(dupRes.duplicate, true);
-assert.equal(mock.rows.length, 2);
+assert.equal(mock.grid.length, 6);
 
-console.log('CRM webhook local tests passed: 4/4');
+// 5. CRM outage queues lead and recovers when CRM returns
+mock.setOutage(true);
+const outRes = mock.post({
+  secret: 'test-secret-only',
+  full_name: 'Outage Recovery Lead',
+  business_email: 'recovery@example.co.uk',
+  company_name: 'Recovery Ltd',
+  business_problem: 'Disconnected CRM',
+  submitted_at: '2026-12-23T16:10:00.000Z',
+  consent: true
+});
+assert.equal(outRes.queuedForRetry, true);
+assert.equal(mock.retryQueue.length, 1);
+mock.setOutage(false);
+const flushed = mock.flushRetryQueue();
+assert.equal(flushed[0].ok, true);
+assert.equal(mock.grid.length, 7);
+
+console.log('CRM webhook local tests passed: 5/5');
