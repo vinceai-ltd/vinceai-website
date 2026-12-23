@@ -1,7 +1,7 @@
 {
   "currency": "GBP",
-  "vatNote": "All fees shown exclude UK VAT where applicable, subject to VAT registration verification prior to invoicing.",
-  "approvalNote": "Proposed commercial packages and fees marked pending_ceo_approval are published for enquiry scoping only. No online payment collection or binding commercial terms are active without written CEO approval.",
+  "vatNote": "Vince AI Ltd is not currently VAT registered. VAT is not charged.",
+  "approvalNote": "All seven commercial packages are approved by management. Online payment collection is not active on this website; engagements are scoped and invoiced directly.",
   "packages": [
     {
       "id": "discovery-consultation",
@@ -35,7 +35,7 @@
       "priceNumeric": 295,
       "billing": "fixed fee",
       "timeline": "2 working days after walkthrough & payment",
-      "approvalStatus": "proposed_pending_ceo_approval",
+      "approvalStatus": "approved",
       "featured": true,
       "intendedCustomer": "Training providers, education consultancies, event organisers, and SMEs losing enquiries or bookings in spreadsheets and inboxes.",
       "problemSolved": "Missed customer enquiries, unconfirmed bookings, and manual admin hand-offs across one core workflow.",
@@ -65,7 +65,7 @@
       "priceNumeric": 750,
       "billing": "fixed scope",
       "timeline": "3 to 4 working days",
-      "approvalStatus": "proposed_pending_ceo_approval",
+      "approvalStatus": "approved",
       "intendedCustomer": "Growing teams with 2 to 4 disconnected tools (CRM, booking, invoicing, email) needing a clear integration blueprint.",
       "problemSolved": "Manual re-keying between systems and lack of visibility across the customer lifecycle.",
       "deliverables": [
@@ -90,7 +90,7 @@
       "priceNumeric": 1500,
       "billing": "fixed scope",
       "timeline": "5 to 10 working days",
-      "approvalStatus": "proposed_pending_ceo_approval",
+      "approvalStatus": "approved",
       "intendedCustomer": "SMEs ready to automate one concrete workflow such as enquiry routing, booking confirmation, or CRM-to-invoicing sync.",
       "problemSolved": "Repetitive daily admin that slows down customer responses and introduces manual copy-paste errors.",
       "deliverables": [
@@ -165,7 +165,7 @@
       "priceNumeric": 1850,
       "billing": "per month",
       "timeline": "Monthly rolling or quarterly",
-      "approvalStatus": "proposed_pending_ceo_approval",
+      "approvalStatus": "approved",
       "intendedCustomer": "Businesses running live automations, integrations, or custom portals that want proactive monitoring and senior engineering capacity.",
       "problemSolved": "Silent webhook failures, API changes, model drift, and lack of in-house technical ownership.",
       "deliverables": [

@@ -26,7 +26,7 @@
       price: '£295',
       billing: 'fixed fee',
       timeline: '2 working days after walkthrough & payment',
-      approvalStatus: 'proposed_pending_ceo_approval',
+      approvalStatus: 'approved',
       featured: true,
       ctaLabel: 'Request My Workflow Review',
       ctaHref: 'book-consultation.html?package=workflow-review'
@@ -38,7 +38,7 @@
       price: 'From £750',
       billing: 'fixed scope',
       timeline: '3 to 4 working days',
-      approvalStatus: 'proposed_pending_ceo_approval',
+      approvalStatus: 'approved',
       ctaLabel: 'Request Process Assessment',
       ctaHref: 'book-consultation.html?package=digital-process-assessment'
     },
@@ -49,7 +49,7 @@
       price: 'From £1,500',
       billing: 'fixed scope',
       timeline: '5 to 10 working days',
-      approvalStatus: 'proposed_pending_ceo_approval',
+      approvalStatus: 'approved',
       ctaLabel: 'Scope Small Business Automation',
       ctaHref: 'book-consultation.html?package=small-business-automation'
     },
@@ -82,7 +82,7 @@
       price: 'From £1,850',
       billing: 'per month',
       timeline: 'Monthly rolling or quarterly',
-      approvalStatus: 'proposed_pending_ceo_approval',
+      approvalStatus: 'approved',
       ctaLabel: 'Discuss Managed Support',
       ctaHref: 'book-consultation.html?package=managed-technology-support'
     }
@@ -90,7 +90,7 @@
 
   root.VINCE_PACKAGES = {
     currency: 'GBP',
-    vatNote: 'All fees shown exclude UK VAT where applicable, subject to VAT registration verification prior to invoicing.',
+    vatNote: 'Vince AI Ltd is not currently VAT registered. VAT is not charged.',
     packages: PACKAGES,
     byId: function (id) {
       return PACKAGES.find(function (p) { return p.id === id; }) || null;

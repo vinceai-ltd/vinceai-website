@@ -296,9 +296,13 @@ describe('Homepage & Commercial Structure', () => {
     equal(faqs, 10, 'FAQ accordion item count');
   });
 
-  it('central package config is valid JSON with 7 packages', () => {
+  it('central package config is valid JSON with 7 approved packages and non-VAT wording', () => {
     const cfg = JSON.parse(readFileSync(join(ROOT, 'config/packages.json'), 'utf8'));
     equal(cfg.packages.length, 7, 'package count in config/packages.json');
+    assert(cfg.vatNote.includes('Vince AI Ltd is not currently VAT registered. VAT is not charged.'), 'missing approved non-VAT wording in packages.json');
+    for (const { path, src } of pages) {
+      assert(!/exclude UK VAT|VAT-exempt|zero-rated/i.test(src), `${path} contains contradictory VAT wording`);
+    }
   });
 
   it('workflow-review.html includes the interactive sample booking demo', () => {
