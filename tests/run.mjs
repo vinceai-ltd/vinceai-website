@@ -318,6 +318,24 @@ describe('Homepage & Commercial Structure', () => {
       assert(bc.includes(`id="${id}"`), `book-consultation.html missing #${id}`);
     }
   });
+
+  it('commercial offers are not labelled as proposed and three stages are present', () => {
+    const pricing = pages.find((p) => p.path === 'pricing.html').src;
+    assert(pricing.includes('Stage 1') && pricing.includes('Stage 2') && pricing.includes('Stage 3'),
+      'pricing.html missing three commercial stages');
+    for (const slug of ['index.html', 'pricing.html', 'workflow-review.html', 'case-studies.html', 'student-enquiry-management.html']) {
+      const src = pages.find((p) => p.path === slug).src;
+      assert(!/proposed[^.<]{0,40}295|proposed (entry|commercial|fixed-fee) offer/i.test(src),
+        `${slug} still labels the £295 Workflow Review as proposed`);
+    }
+    const llms = readFileSync(join(ROOT, 'llms.txt'), 'utf8');
+    assert(!/proposed offer/i.test(llms), 'llms.txt still labels the £295 review as proposed');
+  });
+
+  it('thank-you.html documents post-submission follow-up states', () => {
+    const ty = pages.find((p) => p.path === 'thank-you.html').src;
+    assert(ty.includes('id="follow-up-states"'), 'thank-you.html missing #follow-up-states section');
+  });
 });
 
 describe('Performance budget', () => {

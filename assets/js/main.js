@@ -176,16 +176,33 @@
   });
 
   /* ---------------------------------------------------------------
-   * 6. Thank-you page context for guide signups
+   * 6. Thank-you page context for guide, consultation, and review states
    * ------------------------------------------------------------- */
   var tyTitle = $('#thank-you-title');
-  if (tyTitle && new URLSearchParams(window.location.search).get('type') === 'guide') {
+  if (tyTitle) {
+    var tyParams = new URLSearchParams(window.location.search);
+    var tyType = tyParams.get('type');
+    var tyService = tyParams.get('service');
     var tyEyebrow = $('#thank-you-eyebrow');
     var tyLead = $('#thank-you-lead');
-    if (tyEyebrow) tyEyebrow.textContent = 'Guide requested';
-    tyTitle.textContent = 'Check your inbox shortly.';
-    if (tyLead) {
-      tyLead.textContent = 'We have received your request for \u201C5 AI pilots that fail\u201D and will send it across shortly. Need a direct answer? Call +44 7366 859926 or email hello@vinceai.co.uk.';
+    if (tyType === 'guide') {
+      if (tyEyebrow) tyEyebrow.textContent = 'Guide requested';
+      tyTitle.textContent = 'Check your inbox shortly.';
+      if (tyLead) {
+        tyLead.textContent = 'We have received your request for \u201C5 AI pilots that fail\u201D and will send it across shortly. Need a direct answer? Call +44 7366 859926 or email hello@vinceai.co.uk.';
+      }
+    } else if (tyService === 'workflow-review') {
+      if (tyEyebrow) tyEyebrow.textContent = 'Workflow Review requested';
+      tyTitle.textContent = 'Thank you. Your \u00A3295 Workflow Review request is logged.';
+      if (tyLead) {
+        tyLead.textContent = 'A senior engineer will reply within one working day to schedule your walkthrough and send your invoice. Delivery completes within two working days of walkthrough and payment.';
+      }
+    } else if (tyType === 'consultation') {
+      if (tyEyebrow) tyEyebrow.textContent = 'Consultation requested';
+      tyTitle.textContent = 'Thank you. Your 15-minute consultation request is logged.';
+      if (tyLead) {
+        tyLead.textContent = 'A senior engineer will review your workflow note and reply within one working day to confirm your diagnostic call slot.';
+      }
     }
   }
 
@@ -375,6 +392,11 @@
           var nextUrl = redirect ? redirect.value : 'thank-you.html';
           if ((window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost') && nextUrl.indexOf('https://vinceai.co.uk/') === 0) {
             nextUrl = nextUrl.replace('https://vinceai.co.uk/', '/');
+          }
+          if (isContactForm && nextUrl.indexOf('?') === -1) {
+            var svcVal = (form.querySelector('#service') || {}).value || '';
+            var flowType = form.querySelector('#meeting-time') ? 'consultation' : 'enquiry';
+            nextUrl += '?type=' + encodeURIComponent(flowType) + (svcVal ? '&service=' + encodeURIComponent(svcVal) : '');
           }
           window.location.href = nextUrl;
         } else {

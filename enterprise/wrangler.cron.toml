@@ -1,0 +1,14 @@
+name = "vinceai-enterprise-cron"
+main = "cron-worker.js"
+compatibility_date = "2026-12-23"
+
+[triggers]
+crons = ["*/30 * * * *", "0 8 * * 1-5", "0 18 * * 1-5"]
+
+[[d1_databases]]
+binding = "ENQUIRIES_DB"
+database_name = "vinceai-enquiries"
+database_id = "e7c7b61c-cc3c-423e-a42e-23a68d0cbc2a"
+
+[ai]
+binding = "AI"

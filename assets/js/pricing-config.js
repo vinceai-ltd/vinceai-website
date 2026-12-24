@@ -1,8 +1,8 @@
 /*!
  * Vince AI Ltd — Central Commercial Package Configuration
  * Single maintainable source for package names, pricing, timelines, and scope.
- * Note: Packages marked `proposed_pending_ceo_approval` are displayed for
- * enquiry scoping only; no live payment collection is active.
+ * Matches config/packages.json. No live payment collection is active on this
+ * website; engagements are scoped and invoiced directly.
  */
 (function (root) {
   'use strict';

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operations &amp; Commercial Dashboard | Vince AI Ltd</title>
+<meta name="description" content="Internal operations and commercial readiness dashboard for Vince AI Ltd covering packages, local enquiry telemetry, and release approval gates.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://vinceai.co.uk/ops-dashboard.html">
+
+<link rel="icon" href="assets/img/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Vince AI Ltd">
+<meta property="og:title" content="Operations &amp; Commercial Dashboard | Vince AI Ltd">
+<meta property="og:description" content="Internal operations and commercial readiness dashboard for Vince AI Ltd covering packages, local enquiry telemetry, and release approval gates.">
+<meta property="og:url" content="https://vinceai.co.uk/ops-dashboard.html">
+<meta property="og:image" content="https://vinceai.co.uk/assets/img/logo-primary.png">
+<meta property="og:image:alt" content="Vince AI Ltd logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Operations &amp; Commercial Dashboard | Vince AI Ltd">
+<meta name="twitter:description" content="Internal operations and commercial readiness dashboard for Vince AI Ltd covering packages, local enquiry telemetry, and release approval gates.">
+<meta name="twitter:image" content="https://vinceai.co.uk/assets/img/logo-primary.png">
+
+<link rel="preload" as="image" href="assets/img/logo-primary.png" imagesrcset="assets/img/logo-primary.png 1x, assets/img/logo-primary@2x.png 2x">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <img class="brand__img" src="assets/img/logo-primary.png"
+           srcset="assets/img/logo-primary.png 1x, assets/img/logo-primary@2x.png 2x"
+           alt="Vince AI Ltd" width="1200" height="493">
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a class="nav__link" href="index.html">Homepage</a>
+      <a class="nav__link" href="services.html">Services</a>
+      <a class="nav__link" href="pricing.html">Pricing</a>
+      <a class="nav__link" href="case-studies.html">Case Studies</a>
+      <a class="nav__link" href="book-consultation.html">Consultation Flow</a>
+      <a class="btn btn--primary btn--sm" href="ops-dashboard.html" aria-current="page">Ops Dashboard</a>
+    </nav>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation menu"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
+    <a href="index.html">Homepage</a>
+    <a href="services.html">Services</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="case-studies.html">Case Studies</a>
+    <a href="book-consultation.html">Consultation Flow</a>
+    <a href="ops-dashboard.html" aria-current="page">Ops Dashboard</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero hero--compact">
+  <img class="hero__mark" src="assets/img/logo-icon.png" alt="" aria-hidden="true" loading="lazy" width="512" height="512">
+  <div class="container"><div class="hero__inner">
+    <span class="eyebrow">Internal Executive &amp; Operations View &middot; Noindex</span>
+    <h1>Vince AI Ltd Operations Dashboard</h1>
+    <p class="lead">Zero-cost control centre for commercial packages, browser-local enquiry telemetry, and pre-release CEO approval gates. Company No. 17307271.</p>
+  </div></div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="sr-only">Centralized authentication and operational summary</h2>
+    <div class="card mb-5">
+      <span class="eyebrow">Authenticated Control Plane</span>
+      <h3>Connect to Centralized D1 Telemetry</h3>
+      <p>Enter your operations bearer token (stored in <code>sessionStorage</code> only) to load live D1 enquiries, agent tasks, approval gates, and audit logs from <code>/api/enterprise/dashboard</code>.</p>
+      <form id="ops-auth-form" class="form-row-2">
+        <div class="field">
+          <label for="ops-token-input">Operations Token (CEO / Operator / Viewer)</label>
+          <input class="input" type="password" id="ops-token-input" autocomplete="off" placeholder="Enter OPS bearer token&hellip;">
+        </div>
+        <div class="field">
+          <label for="ops-connect-btn">Session Action</label>
+          <div class="btn-row">
+            <button type="submit" id="ops-connect-btn" class="btn btn--primary">Load Centralized Data</button>
+            <button type="button" id="ops-run-btn" class="btn btn--ghost" disabled>Run Coordinator Cycle</button>
+            <button type="button" id="ops-kill-btn" class="btn btn--ghost" disabled>Toggle Kill Switch</button>
+          </div>
+        </div>
+      </form>
+      <p id="ops-auth-status" class="mt-4"><small>Not connected to live Worker API. Static preview shows package catalogue only.</small></p>
+    </div>
+
+    <div class="grid grid--3">
+      <article class="card">
+        <span class="eyebrow">Infrastructure Spend</span>
+        <h3>&pound;0 / month</h3>
+        <p>Static HTML/CSS/JS + Cloudflare Pages, D1, Workers AI, Cron Triggers, and Web3Forms free-tier architecture.</p>
+      </article>
+      <article class="card">
+        <span class="eyebrow">Commercial Packages</span>
+        <h3 id="ops-pkg-count">7 packages</h3>
+        <p id="ops-vat-note">Vince AI Ltd is not currently VAT registered. VAT is not charged.</p>
+      </article>
+      <article class="card">
+        <span class="eyebrow">Kill Switch &amp; Quota</span>
+        <h3 id="ops-quota-status">Auth required</h3>
+        <p id="ops-role-status">Authenticate above to inspect live D1 <code>system_controls</code>.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Centralized D1 &middot; Human Approval Queue</span>
+      <h2>Pending &amp; recent approval gates</h2>
+    </div>
+    <div class="demo-shell">
+      <div class="demo-table-wrap">
+        <table class="demo-table">
+          <thead>
+            <tr>
+              <th>Approval ID</th>
+              <th>Agent</th>
+              <th>Summary</th>
+              <th>Status</th>
+              <th>CEO Action</th>
+            </tr>
+          </thead>
+          <tbody id="ops-approvals-body">
+            <tr><td colspan="5">Authenticate above to load centralized approval queue.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Centralized D1 &middot; Agent Task Queue &amp; Audit Log</span>
+      <h2>Persistent task execution &amp; qualified prospects</h2>
+    </div>
+    <div class="demo-shell">
+      <div class="demo-table-wrap">
+        <table class="demo-table">
+          <thead>
+            <tr>
+              <th>Task ID</th>
+              <th>Agent</th>
+              <th>Task Type</th>
+              <th>Status</th>
+              <th>Attempts</th>
+            </tr>
+          </thead>
+          <tbody id="ops-tasks-body">
+            <tr><td colspan="5">Authenticate above to load centralized agent tasks.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Live Config &middot; config/packages.json</span>
+      <h2>Three-stage commercial catalogue</h2>
+    </div>
+    <div class="demo-shell">
+      <div class="demo-table-wrap">
+        <table class="demo-table" id="ops-packages-table">
+          <thead>
+            <tr>
+              <th>Tier</th>
+              <th>Package</th>
+              <th>Price</th>
+              <th>Timeline</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="ops-packages-body">
+            <tr><td colspan="5">Loading package configuration&hellip;</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Browser-Local Telemetry</span>
+      <h2>Recent enquiry attribution in this browser</h2>
+      <p class="lead">Stores non-PII metadata only (timestamp, landing page, service, and UTM tags). Clear or test submissions via <a class="inline-link" href="book-consultation.html">book-consultation.html</a>.</p>
+    </div>
+    <div class="demo-shell">
+      <div class="demo-table-wrap">
+        <table class="demo-table" id="ops-leads-table">
+          <thead>
+            <tr>
+              <th>Submitted At</th>
+              <th>Landing Page</th>
+              <th>Service</th>
+              <th>UTM Source</th>
+              <th>Campaign</th>
+            </tr>
+          </thead>
+          <tbody id="ops-leads-body">
+            <tr><td colspan="5">No local browser submissions recorded yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Release Governance</span>
+      <h2>Pending CEO &amp; live environment approval gates</h2>
+    </div>
+    <div class="grid grid--2">
+      <article class="card">
+        <h3>1. UK VAT status confirmation</h3>
+        <p>Confirm Vince AI Ltd&rsquo;s current VAT registration status before live invoicing.</p>
+      </article>
+      <article class="card">
+        <h3>2. Live deploy &amp; inbox test</h3>
+        <p>Authorise production deploy and verify one live Web3Forms + D1 enquiry to <code>hello@vinceai.co.uk</code>.</p>
+      </article>
+      <article class="card">
+        <h3>3. Google Sheets webhook</h3>
+        <p>Verify live Sheet headers and deploy <code>WebsiteEnquiriesWebhook.gs</code> with <code>WEBHOOK_TOKEN</code>.</p>
+      </article>
+      <article class="card">
+        <h3>4. Client &amp; content sign-offs</h3>
+        <p>Obtain Nawins Education publication sign-off and approve the 6 draft articles in <code>drafts/insights/</code>.</p>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="footer-legal">Vince AI Ltd is a company registered in England and Wales. Company No. 17307271. Registered office: 128 City Road, London, EC1V 2NX, United Kingdom.</p>
+    <div class="footer-bottom"><p>&copy; <span data-year>2026</span> Vince AI Ltd. All rights reserved.</p></div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/ops-dashboard.js" defer></script>
+</body>
+</html>

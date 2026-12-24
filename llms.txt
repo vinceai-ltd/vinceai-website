@@ -1,6 +1,6 @@
 # Vince AI Ltd
 
-> Practical software development, workflow automation, CRM/ERP integration, Microsoft 365 consultancy, and live business intelligence for UK businesses.
+> AI-native technology consultancy for UK small and mid-sized service businesses. We lead with practical AI-powered business automation, supported by connected business systems (CRM, websites, cloud, custom software) and performance intelligence through analytics.
 
 - Legal Name: Vince AI Ltd (Registered in England and Wales, Company No. 17307271)
 - Founded: June 2026
@@ -12,7 +12,7 @@
 ## Priority Offers & Entry Points
 
 - [Request a Free 15-Minute Consultation](https://vinceai.co.uk/book-consultation.html): £0 diagnostic call
-- [Workflow & Booking Review](https://vinceai.co.uk/workflow-review.html): £295 fixed fee (proposed offer; 2 working days after walkthrough and payment)
+- [Workflow & Booking Review](https://vinceai.co.uk/workflow-review.html): £295 fixed fee (management-approved offer; 2 working days after walkthrough and payment)
 - [Packages & Pricing](https://vinceai.co.uk/pricing.html): Full commercial structure from £0 to £9,000+ and monthly support
 
 ## Core Services
